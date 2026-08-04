@@ -1,12 +1,11 @@
-Here's the full, current file — copy everything below and paste it into GitHub's index.html editor (click the pencil icon on index.html in your repo, select all existing content, delete it, paste this in, then commit):
-
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OLMAR Estates — New Residences in Ypsonas, Limassol</title>
+<title>OLMAR Estates — Real Estate Solutions, Cyprus</title>
+<meta name="description" content="OLMAR Estates helps people in Cyprus solve their housing problem — renting or buying, at prices that actually work.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%2312181c' stroke='%23b5643f' stroke-width='2'/%3E%3Ctext x='20' y='26' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%23f7f5ef'%3EOM%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --ink:#12181c;
@@ -37,17 +36,22 @@ html
 
   nav{
     position:fixed; top:0; left:0; right:0; z-index:50;
-    background:rgba(18,24,28,0.88);
+    background:rgba(18,24,28,0.9);
     backdrop-filter: blur(8px);
     border-bottom:1px solid rgba(233,226,210,0.12);
   }
   nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
-  .logo{font-family:Georgia,serif; font-size:1.3rem; letter-spacing:0.02em;}
+  .logo{font-family:Georgia,serif; font-size:1.3rem; letter-spacing:0.02em; display:flex; align-items:center; gap:12px;}
   .logo span{color:var(--rust-bright);}
-  .navlinks{display:flex; gap:34px; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase;}
+  .logo-mark{width:34px; height:34px; flex-shrink:0;}
+  .logo-mark .ring{fill:none; stroke:var(--rust-bright); stroke-width:1.4;}
+  .logo-mark text{font-family:Georgia,serif; fill:var(--white); font-size:15px;}
+  .navlinks{display:flex; gap:30px; font-size:0.8rem; letter-spacing:0.07em; text-transform:uppercase; align-items:center;}
   .navlinks a{opacity:0.75; text-decoration:none; transition:opacity .2s;}
   .navlinks a:hover{opacity:1;}
-  @media(max-width:720px){ .navlinks{display:none;} }
+  .navlinks .navcta{opacity:1; border:1px solid var(--rust-bright); padding:9px 18px; color:var(--rust-bright);}
+  .navlinks .navcta:hover{background:var(--rust-bright); color:var(--ink);}
+  @media(max-width:900px){ .navlinks a:not(.navcta){display:none;} }
 
   .hero{
     min-height:100vh;
@@ -65,14 +69,15 @@ html
   }
   .eyebrow::before{content:""; width:34px; height:1px; background:var(--rust-bright); display:inline-block;}
   .hero h1{
-    font-size:clamp(2.6rem, 6vw, 5rem);
-    max-width:14ch;
+    font-size:clamp(2.6rem, 6vw, 4.8rem);
+    max-width:16ch;
     color:var(--white);
   }
   .hero h1 em{font-style:normal; color:var(--rust-bright);}
   .hero p.lede{
-    max-width:46ch; margin-top:28px; font-size:1.1rem; color:var(--sand-dim);
+    max-width:50ch; margin-top:28px; font-size:1.15rem; color:var(--sand-dim);
   }
+  .hero-actions{display:flex; gap:16px; margin-top:40px; flex-wrap:wrap;}
   .hero-meta{display:flex; gap:48px; margin-top:56px; flex-wrap:wrap;}
   .hero-meta div{border-left:1px solid rgba(233,226,210,0.25); padding-left:16px;}
   .hero-meta .n{font-family:Georgia,serif; font-size:1.9rem; color:var(--white); display:block;}
@@ -87,18 +92,43 @@ html
     position:relative;
   }
   .stack .box::before{content:""; position:absolute; inset:8px; border:1px solid rgba(233,226,210,0.14);}
-  .stack .b1{height:52%;}
-  .stack .b2{height:78%;}
-  .stack .b3{height:64%;}
-  .stack .b4{height:100%;}
-  .stack .b5{height:44%;}
+  .stack .b1{height:52%;} .stack .b2{height:78%;} .stack .b3{height:64%;} .stack .b4{height:100%;} .stack .b5{height:44%;}
   @media(max-width:900px){.stack{display:none;}}
 
   section{padding:110px 0;}
+  .alt{background:#0e1417;}
   .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head.center{max-width:680px; margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head.center .eyebrow{justify-content:center;}
+  .section-head.center .eyebrow::before{display:none;}
   .section-head .eyebrow{margin-bottom:18px;}
   .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem); color:var(--white);}
   .section-head p{color:var(--sand-dim); margin-top:18px; font-size:1.05rem;}
+
+  .btn{
+    display:inline-block; padding:15px 30px; background:var(--rust-bright); color:var(--ink);
+    text-decoration:none; font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase;
+    font-weight:700; transition:background .2s, color .2s; border:1px solid var(--rust-bright);
+  }
+  .btn:hover{background:transparent; color:var(--rust-bright);}
+  .btn.ghost{background:transparent; color:var(--white); border:1px solid rgba(233,226,210,0.4);}
+  .btn.ghost:hover{border-color:var(--white);}
+
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;}}
+  .about-figure{
+    aspect-ratio:3/4; border:1px solid rgba(233,226,210,0.18);
+    background:
+      radial-gradient(circle at 30% 25%, rgba(181,100,63,0.25), transparent 55%),
+      linear-gradient(160deg,#1c2327,#0e1417);
+    position:relative; display:flex; align-items:flex-end; padding:30px;
+  }
+  .about-figure .initials{font-family:Georgia,serif; font-size:5.5rem; color:rgba(233,226,210,0.14);}
+  .about-copy p{color:var(--sand-dim); margin-top:18px; font-size:1.05rem;}
+  .about-copy h3{color:var(--white); font-size:1.7rem; margin-bottom:6px;}
+  .founders{margin-top:34px; display:flex; gap:40px; flex-wrap:wrap;}
+  .founders div b{color:var(--white); display:block; font-family:Georgia,serif; font-size:1.1rem;}
+  .founders div span{color:var(--sand-dim); font-size:0.85rem;}
 
   .split{display:grid; grid-template-columns:1fr 1fr; gap:64px;}
   @media(max-width:820px){.split{grid-template-columns:1fr;}}
@@ -113,6 +143,22 @@ html
   .stat-row{display:flex; gap:30px; margin-top:26px; flex-wrap:wrap;}
   .stat-row .stat b{display:block; font-family:Georgia,serif; font-size:1.6rem; color:var(--rust-bright);}
   .stat-row .stat span{font-size:0.74rem; color:var(--sand-dim); text-transform:uppercase; letter-spacing:0.06em;}
+
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:rgba(233,226,210,0.14);}
+  .svc{background:var(--ink); padding:44px 34px; transition:background .25s;}
+  .svc:hover{background:#171e22;}
+  .svc .idx{font-family:Georgia,serif; font-size:0.9rem; color:var(--rust-bright); letter-spacing:0.1em;}
+  .svc h3{color:var(--white); font-size:1.4rem; margin-top:18px;}
+  .svc p{color:var(--sand-dim); margin-top:14px; font-size:0.95rem;}
+  .svc .status{display:inline-block; margin-top:20px; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--rust-bright); border:1px solid var(--rust-bright); padding:5px 12px;}
+  @media(max-width:900px){.services-grid{grid-template-columns:1fr;}}
+
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:40px;}
+  @media(max-width:900px){.why-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.why-grid{grid-template-columns:1fr;}}
+  .why-item .mark{width:44px; height:44px; border:1px solid var(--rust-bright); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--rust-bright); font-family:Georgia,serif; font-size:1.2rem;}
+  .why-item h4{color:var(--white); margin-top:16px; font-size:1.05rem;}
+  .why-item p{color:var(--sand-dim); margin-top:8px; font-size:0.92rem;}
 
   .units{border-top:1px solid rgba(233,226,210,0.14);}
   .unit-row{
@@ -129,7 +175,7 @@ html
   }
 
   .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:rgba(233,226,210,0.14);}
-  .step{background:var(--ink); padding:34px 28px; min-height:220px; display:flex; flex-direction:column; justify-content:space-between;}
+  .step{background:var(--ink); padding:34px 28px; min-height:210px; display:flex; flex-direction:column; justify-content:space-between;}
   .step .num{font-family:Georgia,serif; font-size:2.4rem; color:var(--rust-bright); opacity:0.5;}
   .step h4{color:var(--white); margin-top:14px; font-size:1.05rem; font-weight:600; font-family:"Helvetica Neue",Arial,sans-serif;}
   .step p{color:var(--sand-dim); font-size:0.92rem; margin-top:8px;}
@@ -159,105 +205,181 @@ html
     padding-bottom:50px; margin-bottom:50px; border-bottom:1px solid rgba(233,226,210,0.12);
   }
   .cta h3{font-size:1.9rem; color:var(--white); max-width:20ch;}
-  .btn{
-    display:inline-block; padding:15px 30px; background:var(--rust-bright); color:var(--ink);
-    text-decoration:none; font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase;
-    font-weight:700; transition:background .2s;
-  }
-  .btn:hover{background:var(--sand);}
   .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; font-size:0.85rem; color:var(--sand-dim);}
   .foot-grid .logo{margin-bottom:10px; display:block;}
+  .foot-cols{display:flex; gap:60px; flex-wrap:wrap;}
+  .foot-cols div b{color:var(--white); display:block; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:12px;}
+  .foot-cols div a{display:block; color:var(--sand-dim); text-decoration:none; margin-bottom:8px; font-size:0.9rem;}
+  .foot-cols div a:hover{color:var(--rust-bright);}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <div class="logo">OLMAR<span>·</span>Estates</div>
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle class="ring" cx="20" cy="20" r="18.5"/>
+        <text x="20" y="26" text-anchor="middle">OM</text>
+      </svg>
+      OLMAR<span>·</span>Estates
+    </div>
     <div class="navlinks">
-      <a href="#mission">Mission</a>
-      <a href="#units">Units</a>
-      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#vision">Our Vision</a>
+      <a href="#services">Services</a>
+      <a href="#project">Projects</a>
       <a href="#location">Location</a>
-      <a href="#contact">Contact</a>
+      <a class="navcta" href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
 <section class="hero">
   <div class="stack" aria-hidden="true">
-    <div class="box b1"></div>
-    <div class="box b2"></div>
-    <div class="box b3"></div>
-    <div class="box b4"></div>
-    <div class="box b5"></div>
+    <div class="box b1"></div><div class="box b2"></div><div class="box b3"></div><div class="box b4"></div><div class="box b5"></div>
   </div>
   <div class="wrap hero-inner">
-    <div class="eyebrow">Ypsonas, Limassol — New Residences</div>
-    <h1>Well-built homes.<br>Priced for <em>the people</em><br>who actually live here.</h1>
-    <p class="lede">Limassol's rents have outrun local wages. OLMAR Estates is building nine luxuriously-finished homes in Ypsonas — solar-powered, energy-efficient, and properly built for tenants who work in the city, not just visit it.</p>
+    <div class="eyebrow">Limassol, Cyprus</div>
+    <h1>Your housing problem, <em>solved</em> — whether you rent or buy.</h1>
+    <p class="lede">OLMAR Estates develops and manages residential property in Cyprus with one goal: honest, well-built homes at prices that actually work for the people who live in them.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#project">See our project</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
     <div class="hero-meta">
-      <div><span class="n">9</span><span class="l">Homes on site</span></div>
-      <div><span class="n">40–50</span><span class="l">m² per unit</span></div>
-      <div><span class="n">Q3 2028</span><span class="l">Target completion</span></div>
+      <div><span class="n">9</span><span class="l">Homes underway</span></div>
+      <div><span class="n">2026</span><span class="l">Founded</span></div>
+      <div><span class="n">Q3 2028</span><span class="l">First completion</span></div>
     </div>
   </div>
 </section>
 
-<section id="mission">
+<section id="about">
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Our approach</div>
-      <h2>The housing math in Limassol stopped working. We're building the fix.</h2>
-    </div>
-    <div class="split">
-      <div class="card">
-        <div class="tag">The problem</div>
-        <h3>Supply hasn't kept up with demand.</h3>
-        <p>Rents in and around Limassol have climbed faster than local wages, while demand from young professionals and the growing corporate offices near Ypsonas keeps rising. Good, well-located rental homes at a fair price are getting harder to find.</p>
-      </div>
-      <div class="card">
-        <div class="tag">Our approach</div>
-        <h3>Nine luxury homes, built to last.</h3>
-        <p>OLMAR Estates is developing a compact, efficiently-planned building of studios and one-bedroom flats — solidly built with a genuinely luxurious finish, solar panels, and energy-efficient design throughout, priced fairly for tenants who actually live and work in the area.</p>
-        <div class="stat-row">
-          <div class="stat"><b>9</b><span>Homes, one site</span></div>
-          <div class="stat"><b>2</b><span>Layouts to choose from</span></div>
-          <div class="stat"><b>Solar</b><span>Powered &amp; energy-efficient</span></div>
+    <div class="about-grid">
+      <div class="about-figure"><span class="initials">OM</span></div>
+      <div class="about-copy">
+        <div class="eyebrow">About us</div>
+        <h3>Built by two people who know this market from the inside.</h3>
+        <p>OLMAR Estates was founded in Limassol by Marios Roussis and Olympiada Mavroudi — the name itself is a blend of the two. Marios brings a background in corporate finance and trading; Olympiada leads the day-to-day running of the business. Together they're building a company that treats tenants and buyers as people to serve well, not just transactions to close.</p>
+        <p>We're a small, hands-on developer — we know every unit in every project we build, and we intend to keep it that way as we grow.</p>
+        <div class="founders">
+          <div><b>Marios Roussis</b><span>Co-Founder</span></div>
+          <div><b>Olympiada Mavroudi</b><span>Co-Founder</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="units" style="background:#0e1417;">
+<section id="vision" class="alt">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">The residences</div>
-      <h2>Two layouts. Nine homes.</h2>
-      <p>Every unit is finished to a luxury standard — full kitchen, private bathroom, solar panels, and energy-efficient design — plus a dedicated outdoor spot, whatever the floor plan.</p>
+      <div class="eyebrow">Our vision</div>
+      <h2>The housing math in Limassol stopped working. We're building the fix.</h2>
     </div>
-    <div class="units">
-      <div class="unit-row head">
-        <div>Layout</div><div>Size</div><div>Units</div><div>Best for</div>
+    <div class="split">
+      <div class="card">
+        <div class="tag">The problem</div>
+        <h3>Supply hasn't kept up with demand.</h3>
+        <p>Rents in and around Limassol have climbed faster than local wages, while demand from young professionals and the growing corporate offices near the city keeps rising. Good, well-located homes at a fair price are getting harder to find — to rent or to buy.</p>
       </div>
-      <div class="unit-row">
-        <div class="name">The Studio</div>
-        <div>40 m²</div>
-        <div>2 available</div>
-        <div class="tagcell">Solo living</div>
-      </div>
-      <div class="unit-row">
-        <div class="name">The One-Bedroom</div>
-        <div>50 m²</div>
-        <div>7 available</div>
-        <div class="tagcell">Couples &amp; professionals</div>
+      <div class="card">
+        <div class="tag">Our approach</div>
+        <h3>Quality homes, built to last, priced fairly.</h3>
+        <p>We develop compact, efficiently-planned residential buildings — solidly built with a genuinely luxurious finish, solar panels, and energy-efficient design throughout, priced for the people who'll actually live in them.</p>
+        <div class="stat-row">
+          <div class="stat"><b>9</b><span>Homes, current project</span></div>
+          <div class="stat"><b>2</b><span>Layouts available</span></div>
+          <div class="stat"><b>Solar</b><span>Powered &amp; efficient</span></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="process">
+<section id="services">
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="eyebrow">Services</div>
+      <h2>One company. Every path to a home.</h2>
+      <p>Whatever stage you're at, OLMAR Estates is built to help.</p>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="idx">01</div>
+      <h3>Renting</h3>
+      <p>Quality, energy-efficient homes at fair, transparent rents — no surprises, no compromises on build quality.</p>
+      <span class="status">Now leasing — 2028</span>
+    </div>
+    <div class="svc">
+      <div class="idx">02</div>
+      <h3>Buying</h3>
+      <p>Individual units available for purchase within our developments, for owner-occupiers and investors alike.</p>
+      <span class="status">Enquire</span>
+    </div>
+    <div class="svc">
+      <div class="idx">03</div>
+      <h3>Development</h3>
+      <p>We identify, finance, and build residential projects across Limassol — from plot to move-in, managed end to end.</p>
+      <span class="status">Ongoing</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="eyebrow">Why OLMAR</div>
+      <h2>What we hold ourselves to.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="mark">1</div>
+        <h4>Genuine build quality</h4>
+        <p>No shortcuts on structure or finish — homes built to be lived in for decades.</p>
+      </div>
+      <div class="why-item">
+        <div class="mark">2</div>
+        <h4>Energy efficiency</h4>
+        <p>Solar power and efficient design in every unit, from day one.</p>
+      </div>
+      <div class="why-item">
+        <div class="mark">3</div>
+        <h4>Fair pricing</h4>
+        <p>Priced for the people who actually live and work here — not inflated for a quick flip.</p>
+      </div>
+      <div class="why-item">
+        <div class="mark">4</div>
+        <h4>Hands-on ownership</h4>
+        <p>A small team that knows every project personally — not a faceless portfolio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Featured project</div>
+      <h2>Ypsonas — two layouts, nine homes.</h2>
+      <p>Our flagship development in Ypsonas, Limassol. Every unit is finished to a luxury standard — full kitchen, private bathroom, solar panels, and energy-efficient design — plus a dedicated outdoor spot, whatever the floor plan.</p>
+    </div>
+    <div class="units">
+      <div class="unit-row head"><div>Layout</div><div>Size</div><div>Units</div><div>Best for</div></div>
+      <div class="unit-row">
+        <div class="name">The Studio</div><div>40 m²</div><div>2 available</div><div class="tagcell">Solo living</div>
+      </div>
+      <div class="unit-row">
+        <div class="name">The One-Bedroom</div><div>50 m²</div><div>7 available</div><div class="tagcell">Couples &amp; professionals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="alt">
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">How it comes together</div>
@@ -265,26 +387,14 @@ html
     </div>
   </div>
   <div class="steps">
-    <div class="step">
-      <div class="num">01</div>
-      <div><h4>Foundation &amp; structure</h4><p>Site works, footings, and the building's core structure at Ypsonas.</p></div>
-    </div>
-    <div class="step">
-      <div class="num">02</div>
-      <div><h4>Walls, roofing &amp; systems</h4><p>Envelope complete, electrical, plumbing, and utility connections fitted throughout.</p></div>
-    </div>
-    <div class="step">
-      <div class="num">03</div>
-      <div><h4>Interior fit-out</h4><p>Kitchens, bathrooms, flooring, and finishes brought in unit by unit.</p></div>
-    </div>
-    <div class="step">
-      <div class="num">04</div>
-      <div><h4>Inspection &amp; handover</h4><p>Final checks, snagging, and keys to the first residents.</p></div>
-    </div>
+    <div class="step"><div class="num">01</div><div><h4>Foundation &amp; structure</h4><p>Site works, footings, and the building's core structure at Ypsonas.</p></div></div>
+    <div class="step"><div class="num">02</div><div><h4>Walls, roofing &amp; systems</h4><p>Envelope complete, electrical, plumbing, and utility connections fitted throughout.</p></div></div>
+    <div class="step"><div class="num">03</div><div><h4>Interior fit-out</h4><p>Kitchens, bathrooms, flooring, and finishes brought in unit by unit.</p></div></div>
+    <div class="step"><div class="num">04</div><div><h4>Inspection &amp; handover</h4><p>Final checks, snagging, and keys to the first residents.</p></div></div>
   </div>
 </section>
 
-<section id="location" style="background:#0e1417;">
+<section id="location">
   <div class="wrap">
     <div class="loc">
       <div>
@@ -300,7 +410,7 @@ html
 <footer id="contact">
   <div class="wrap">
     <div class="cta">
-      <h3>Interested in a unit, or in the project itself?</h3>
+      <h3>Renting, buying, or just curious about the project?</h3>
       <a class="btn" href="mailto:info@olmarestates.com">Get in touch</a>
     </div>
     <div class="foot-grid">
@@ -308,7 +418,24 @@ html
         <span class="logo">OLMAR Estates Ltd</span>
         Ypsonas, Limassol, Cyprus
       </div>
-      <div>info@olmarestates.com</div>
+      <div class="foot-cols">
+        <div>
+          <b>Company</b>
+          <a href="#about">About</a>
+          <a href="#vision">Our Vision</a>
+          <a href="#services">Services</a>
+        </div>
+        <div>
+          <b>Project</b>
+          <a href="#project">Ypsonas Residences</a>
+          <a href="#process">Process</a>
+          <a href="#location">Location</a>
+        </div>
+        <div>
+          <b>Contact</b>
+          <a href="mailto:info@olmarestates.com">info@olmarestates.com</a>
+        </div>
+      </div>
       <div>&copy; 2026 OLMAR Estates Ltd. All rights reserved.</div>
     </div>
   </div>
@@ -316,7 +443,3 @@ html
 
 </body>
 </html>
-
-Once you commit this, GitHub Pages will redeploy automatically (usually within a minute or two) and olmarestates.com will show the current version.
-
-
